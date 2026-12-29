@@ -35,25 +35,26 @@ PHP SDK for payment system [WayForPay](https://wayforpay.com).
 
 ## Installing
 
-The recommended way to install SDK is through
-[Composer](http://getcomposer.org).
+This fork is based on WayForPay PHP SDK v1.0.11 and requires PHP `^8.2`.
+
+Run these commands from the consuming project to register and install the fork with Composer:
 
 ```bash
-# Install Composer
-curl -sS https://getcomposer.org/installer | php
+composer config repositories.wayforpay-sdk git https://github.com/ezoterik/wayforpay-php-sdk.git
+composer require wayforpay/php-sdk:dev-feature/php85-collections
 ```
 
-Next, run the Composer command to install the latest stable version:
-
-```bash
-php composer.phar require wayforpay/php-sdk
-```
-
-After installing, you need to require Composer's autoloader:
+After installing, require Composer's autoloader:
 
 ```php
 require 'vendor/autoload.php';
 ```
+
+The SDK collections support construction from arrays and traversables, addition, numeric indexing, iteration, counting,
+and conversion to arrays. Generic methods inherited from EasyFramework, such as sorting and LINQ operations, are
+unavailable in this fork.
+
+To run the SDK tests from a clone of this fork, use `composer install` followed by `composer test`.
 
 ## How to use
 
